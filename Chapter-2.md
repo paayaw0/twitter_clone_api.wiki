@@ -72,7 +72,7 @@ context 'media type validation' do
 
 If you run the specs you will see that it fails for one of the scenarios. Let's fix that.
 
-We can go into our `tweet.rb' and write the validation logic for the media attribute. But we can also do that by creating another custom validator. The advantage here is we can put very complex logic around our validation in our custom validation classes and only write simple active record validations in the model. This will prevent your model class from bloating with code that could otherwise be abstracted away.
+We can go into our `tweet.rb` and write the validation logic for the media attribute. But we can also do that by creating another custom validator. The advantage here is we can put very complex logic around our validation in our custom validation classes and only write simple active record validations in the model. This will prevent your model class from bloating with code that could otherwise be abstracted away.
 
 Since we are validating a specific attribute, that is, media attribute, we need a special kind of validator class that will inherit from `ActiveModel::EachValidator`. This will allow us to validate individual attributes.
 
@@ -87,5 +87,23 @@ class MediaSupportValidator < ActiveModel::EachValidator
 
     tweet.errors.add(attribute, 'is not a supported media type')
   end
+end
+```
+
+Now, in our `tweet.rb` file, we can add this line to make use of our new custom validator
+
+```ruby
+validates :media, allow_blank: true, media_support: true
+```
+Note that the allow_blank options is set to true to allow for the tweet not have this attribute present. The other option, `media_support: true` tells active record to use the `MediaSupportValidator` class. Your Tweet model should now look like this.
+
+```ruby
+class Tweet < ApplicationRecord
+  include ActiveModel::Validations
+
+  has_one_attached :media
+
+  validates_with TweetValidator
+  validates :media, allow_blank: true, media_support: true
 end
 ```
