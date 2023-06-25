@@ -122,7 +122,7 @@ A thread is a series of linked tweets.
 - **Tweet** has_many **:bookmarks**, **Bookmark** belongs_to **:tweet**
 - Each tweet will have an attribute called **thread_link** that links to another tweet in the thread. The shortest thread consists of just 2 tweets.
 
-Even though the above may seem straight forward you have to remember that replies, retweets, quotes are all tweets-the same entity essentially. So we will have to architect the relationship between all of them knowing that they are essentially the same thing but with slight variation. Rails' active record allows us to model this easily and nicely and we will get to see how in the coming chapters.
+Even though the above may seem straight forward you have to remember that **replies**, **retweets**, **quotes** are all tweets-the same entity essentially. So we will have to architect the relationship between all of them knowing that they are essentially the same thing but with slight variation. Rails' active record allows us to model this easily and nicely and we will get to see how in the coming chapters.
 
 Now that we have sufficiently modeled the database we can proceed with a clearer picture of how these entities relate to each other. When starting out a project I usually build out the core entities first, I.e, anything but the user model-that happens lasts and for me it is easier to just slap on authentication and authorization on top of everything else when the app is working. So let’s begin. 
 
@@ -131,7 +131,7 @@ We start with the Tweet model.
 ## The Tweet Model 
 The tweet model is the central piece of the entire app. Everything else in the app, including the users(added later on) will revolve around this central piece. So it is important to get this bit right on the onset. 
 
-A tweet will be the primary medium of communication between users and the large social network. So, for it to be useful it will have the following attributes
+A tweet will be the primary medium of communication between users and the larger social network. So for it to be useful it will have the following attributes
     • content-usually text
     • media-image, gif, video, etc
     • create and update timestamp(automatically created for us by active record)
@@ -155,7 +155,7 @@ rails db:migrate && rails db:migrate RAILS_ENV=test
 
 Note here that we ran the command for the second time specifying the test environment. We want our test database to be consistent with our development database.
 
-Now that we have our database setup, let’s write some tests. Before we do, we need to discuss what a tweet should entail. For a tweet to have any meaning, we must ensure that it has at least one of the 2 attributes not blank. A tweet could have either just text, media(photo, gif, video, etc) or both. We should not allow blank tweets, that is, tweets with neither attributes set to a value. The whole purpose of this social network we are trying to build is to allow users to communicate something meaningful to each other and blank tweets fail to serve this purpose so we won’t allow it. To ensure this we need to write some validation logic. 
+Now that we have our database setup, let’s write some tests. Before we do, we need to discuss what a tweet should entail. For a tweet to have any meaning, we must ensure that it has at least one of the 2 attributes set to a value. A tweet could have either just text, media(photo, gif, video, etc) or both. We should not allow empty tweets, that is, tweets with neither attributes set to a value. The whole purpose of this social network we are trying to build is to allow users to communicate something meaningful to each other and empty tweets fail to serve this purpose so we won’t allow it. To ensure this we need to write some validation logic. 
 
 Let’s write test cases first. First we want to ensure that a tweet is invalid if it has neither attributes present. Then we have to write a test case to test that a given tweet is valid even if just one of the attributes is present. So put the following code inside the `spec/models/tweet_spec.rb` file
 
@@ -195,7 +195,7 @@ Ok. let’s run our test suite. It will fail and we will see why.
 
 Our tests are failing because as it is now we have no validation for creating a tweet. Currently an empty tweet, which is a tweet with no value for neither attributes is permitted. Even though one of our test cases passes, it is a false positive because the definition of a valid tweet hasn’t been defined. As far as our tweet goes, any tweet object can be created in our system and it will be valid.
 
-Let’s fix this with a custom validation. Create a file under the models directory called tweet_validator.rb and insert the following code.
+Let’s fix this with a custom validation. Create a file under the models directory called `tweet_validator.rb` and insert the following code.
 
  ```ruby
 class TweetValidator < ActiveModel::Validator
@@ -210,7 +210,7 @@ end
 
 This is pretty straight forward. An invalid tweet with both content and media attributes nil and blank respectively will raise an error.
 
-In our Tweet model we have to include ActiveModel::Validations and then pass the name of our custom validator as an argument to the validates_with method.
+In our Tweet model we have to include `ActiveModel::Validations` and then pass the name of our custom validator as an argument to the `validates_with` method.
 
 ```ruby
 class Tweet < ApplicationRecord
@@ -231,11 +231,11 @@ Ok.
 Now we need to setup endpoints such that we can interact with the system from the outside via http request.
 
 We need to develop the ability for users to do the following regarding tweets:
-    • create a valid tweet
-    • edit a tweet
-    • show a tweet
-    • show a list of tweets
-    • delete a tweet 
+• create a valid tweet
+• edit a tweet
+• show a tweet
+• show a list of tweets
+• delete a tweet 
 These are typical CRUD(create, read, update and delete) actions
 
 To proceed, we have to generate a controller and setup some routes. Also, The spec/requests directory will be created for us when we execute the rails generator. This is where we will test our endpoints.
