@@ -9,7 +9,6 @@ This includes setting up the database and configuring your testing framework. In
   unsaved instances, attribute hashes, and stubbed objects), and support for multiple factories for the same class (user, admin_user, and 
   so on), including factory inheritance.
 
-
 First things first, create a directory(give it any name) and run the following command:
 
 ```
