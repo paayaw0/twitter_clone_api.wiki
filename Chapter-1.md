@@ -240,14 +240,14 @@ These are typical CRUD(create, read, update and delete) actions
 
 To proceed, we have to generate a controller and setup some routes. Also, The spec/requests directory will be created for us when we execute the rails generator. This is where we will test our endpoints.
 
-Let’s generate our controllers
+Let’s generate our controller
 
 
 ```
 rails g controller Tweets index show create update destroy --skip-routes
 ```
 
-We added the –skip-routes to prevent rails from polluting our `config/routes.rb` file with routes for each of the actions we created in the Tweets controller. We will use the handy resources method
+We added the `-–skip-routes` option to prevent rails from polluting our `config/routes.rb` file with routes for each of the actions we created in the `TweetsController`. We will use the handy `resources` method
 
 ```ruby
 Rails.application.routes.draw do
