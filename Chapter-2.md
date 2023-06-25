@@ -6,7 +6,7 @@ The previous chapter set the ball rolling with the ability to perform CRUD actio
 Our twitter_clone api in addition to creating a tweet with text content also allows for uploading media which could be in any form(image, gifs, video,etc). This would be a nice thing to have. However, in as much as we want our users to freely express themselves using non-textual media, we need to place some restrictions on the size of images, length of video uploaded, etc.
 
 But before we add these validations/restrictions, we must include media upload to our current tests. 
-We will begin with our model. We will first re-write the spec testing the valid tweets to include tweets with only media attached.
+We will begin with our `Tweet` model. We will first re-write the spec testing the valid tweets to include tweets with only media attached.
 
 
 ```ruby
@@ -27,7 +27,7 @@ context 'should be valid with either attributes present' do
 end
 ```
 
-We will also go ahead and write tests to validate which media types our app will support. For now, we will allow users to upload only images. I have gone ahead and created a directory in the root of the application called sample_media(insert path to directory here) with a sample of files of various mime types. We will use this to tests how our app supports the specific types.
+We will also go ahead and write tests to validate which media types our app will support. For now, just to keep it simple, we will allow users to upload only images. I have gone ahead and created a directory in the root of the application called sample_media(insert path to directory here) with a sample of files of various mime types. We will use these to tests how our app supports the specific types.
 
 Let's write spec to test this. 
 
@@ -95,7 +95,7 @@ Now, in our `tweet.rb` file, we can add this line to make use of our new custom 
 ```ruby
 validates :media, allow_blank: true, media_support: true
 ```
-Note that the allow_blank options is set to true to allow for the tweet not have this attribute present. The other option, `media_support: true` tells active record to use the `MediaSupportValidator` class. Your Tweet model should now look like this.
+Note that the allow_blank options is set to true to allow for the tweet not have this attribute present. The other option, `media_support: true` tells active record to use the `MediaSupportValidator` class. Your `Tweet` model should now look like this.
 
 ```ruby
 class Tweet < ApplicationRecord
@@ -119,9 +119,9 @@ Put the code below in the block that tests the POST action
 
 ```ruby
     context 'when image is uploaded' do
-      context 'that is supported' do
+      context 'is supported' do
         let!(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
-        let!(:image_file) { Rack::Test::UploadedFile.new(path, 'image/jpeg') }
+        let!(:image_file) { fixture_file_upload(path, 'image/jpeg') }
         let!(:valid_params) { { media: image_file } }
 
         before { post '/tweets', params: valid_params, headers: { "Content-Type": 'Application/json' } }
@@ -136,9 +136,9 @@ Put the code below in the block that tests the POST action
         end
       end
 
-      context 'that is not supported' do
+      context 'is not supported' do
         let!(:path) { File.open(Rails.root.join('sample_media', 'sample_csv.csv')) }
-        let!(:csv_file) { Rack::Test::UploadedFile.new(path, 'text/csv') }
+        let!(:csv_file) { fixture_file_upload(path, 'text/csv') }
         let!(:valid_params) { { media: csv_file } }
 
         before { post '/tweets', params: valid_params, headers: { "Content-Type": 'Application/json' } }
