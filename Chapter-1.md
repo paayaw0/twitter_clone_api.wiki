@@ -448,7 +448,7 @@ module JsonResponse
 end
 ```
 
-Include this module in the ApplicationController
+Include this module in the `ApplicationController`
 
 ```ruby
 class ApplicationController < ActionController::API
@@ -456,7 +456,7 @@ class ApplicationController < ActionController::API
 end
 ```
 
-Now we refactor the TweetsController by implementing the method in this module. The refactored controller then looks like the following.
+Now we refactor the `TweetsController` by implementing the method in this module. The refactored controller then looks like the following.
 
 
 ```ruby
