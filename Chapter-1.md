@@ -187,7 +187,7 @@ end
 
 Ok. let’s run our test suite. It will fail and we will see why.
 
-![Alt text](image-1.png)
+![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image-1.png)
 
 
 Our tests are failing because as it is now we have no validation for creating a tweet. Currently an empty tweet, which is a tweet with no value for neither attributes is permitted. Even though one of our test cases passes, it is a false positive because the definition of a valid tweet hasn’t been defined. As far as our tweet goes, any tweet object can be created in our system and it will be valid.
@@ -221,7 +221,7 @@ end
 
 When you re-run the tests it should pass.
 
-![Alt text](image-2.png)
+![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image-2.png)
 
 Ok.
 
@@ -254,7 +254,7 @@ end
 
 This will generate the following RESTful routes
 
-![Alt text](image-3.png)
+![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image-3.png)
 
 
 Now, we can write requests specs, testing the individual endpoints. So in your `spec/requests/tweet_spec.rb` put in the following test code
@@ -654,7 +654,7 @@ end
 
 Now run the tests. All green!
 
-![Alt text](image-4.png)
+![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image-4.png)
 
 We are done with chapter 1!
 Before we move on to the next chapter, I’m sure you noticed that we didn’t test the ability to add media. That is a bit more complicated and so deserves it’s own chapter.
