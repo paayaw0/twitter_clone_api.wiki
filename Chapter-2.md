@@ -34,21 +34,33 @@ Let's write spec to test this.
 
 ```ruby
 context 'media type validation' do
-    context "no support for" do
-      it "csv" do
-        path = File.open(Rails.root.join('sample_media', 'sample_csv.csv'))
-        csv = fixture_file_upload(path, 'text/csv')
-        tweet.media.attach(csv)
+    context 'no support for' do
+      let(:path) { File.open(Rails.root.join('sample_media', 'sample_csv.csv')) }
+      let(:csv) { fixture_file_upload(path, 'text/csv') }
+
+      before { tweet.media.attach(csv) }
+
+      it 'csv files' do
         tweet.save
 
         expect(tweet).to_not be_valid
       end
+
+      it 'raise error' do
+        expect { tweet.save! }.to raise_error(ActiveRecord::RecordInvalid)
+      end
+
+      it 'tweet object should have error message' do
+        tweet.save
+        expect(tweet.errors.messages[:media].first).to eq 'is not a supported media type'
+      end
     end
 
-    context "support for" do
-      it "image" do
-        path = File.open(Rails.root.join('sample_media', 'sample_image.jpg'))
-        image = fixture_file_upload(path, 'image/jpeg')
+    context 'support for' do
+      let(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
+      let(:image) { fixture_file_upload(path, 'image/jpeg') }
+
+      it 'image files' do
         tweet.media.attach(image)
         tweet.save
 
@@ -56,4 +68,24 @@ context 'media type validation' do
       end
     end
   end
+```
+
+If you run the specs you will see that it fails for one of the scenarios. Let's fix that.
+
+We can go into our `tweet.rb' and write the validation logic for the media attribute. But we can also do that by creating another custom validator. The advantage here is we can put very complex logic around our validation in our custom validation classes and only write simple active record validations in the model. This will prevent your model class from bloating with code that could otherwise be abstracted away.
+
+Since we are validating a specific attribute, that is, media attribute, we need a special kind of validator class that will inherit from `ActiveModel::EachValidator`. This will allow us to validate individual attributes.
+
+So let's create `MediaSupportValidator` class and write the following code:
+
+```ruby
+class MediaSupportValidator < ActiveModel::EachValidator
+  SUPPORTED_MEDIA = ['image/jpg', 'image/png', 'image/jpeg']
+
+  def validate_each(tweet, attribute, value)
+    return if SUPPORTED_MEDIA.include?(value.attachment.blob.content_type)
+
+    tweet.errors.add(attribute, 'is not a supported media type')
+  end
+end
 ```
