@@ -107,3 +107,6 @@ class Tweet < ApplicationRecord
   validates :media, allow_blank: true, media_support: true
 end
 ```
+Now, we can run our tests and see that they all pass.
+
+![](/placeholder/media_validation.png)
