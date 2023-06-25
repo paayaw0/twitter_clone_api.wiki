@@ -118,8 +118,6 @@ We will write a new set of scenarios testing how the application supports variou
 Put the code below in the block that tests the POST action
 
 ```ruby
-  describe 'POST #create' do
-   /*omitted code*/
     context 'when image is uploaded' do
       context 'that is supported' do
         let!(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
@@ -154,5 +152,4 @@ Put the code below in the block that tests the POST action
         end
       end
     end
-  end
 ```
