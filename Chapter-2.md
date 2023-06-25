@@ -192,6 +192,21 @@ Let's create a valid tweet. We will create another post request and copy the fol
  }
 ```
 
+(screen shot of second post request here)
 
+As you can see we have something in our response which is our first tweet, with the status code of **201 Created**
+
+Now we can interact with our API knowing that it will give us the expected responses. Go ahead and try to **fetch** a tweet, **update** a tweet, and **delete** a tweet. You should come something similar to the screen shots below.
+
+(fetch a tweet)
+(update a tweet)
+(delete a tweet)
+
+(post with supported media)
+(post with unsupported media)
+
+Nice!!!
+
+There is certainly a lot more you can do with POSTMAN so I suggest you read more on its usage.
  
-## Extend validation of images to include size limit
+## Extend validations: restrict size of images, as well as amount of characters in content of tweet
