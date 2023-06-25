@@ -231,11 +231,11 @@ Ok.
 Now we need to setup endpoints such that we can interact with the system from the outside via http request.
 
 We need to develop the ability for users to do the following regarding tweets:
-• create a valid tweet
-• edit a tweet
-• show a tweet
-• show a list of tweets
-• delete a tweet 
+- create a valid tweet
+- edit a tweet
+- show a tweet
+- show a list of tweets
+- delete a tweet 
 These are typical CRUD(create, read, update and delete) actions
 
 To proceed, we have to generate a controller and setup some routes. Also, The spec/requests directory will be created for us when we execute the rails generator. This is where we will test our endpoints.
