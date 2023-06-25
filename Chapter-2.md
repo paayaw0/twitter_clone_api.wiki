@@ -11,18 +11,18 @@ We will begin with our model. We will first re-write the spec testing the valid 
 
 ```ruby
 context 'should be valid with either attributes present' do
-      it 'when only content is present' do
-        tweet.content = 'some content'
-        expect(tweet).to be_valid
-      end
+  it 'when only content is present' do
+    tweet.content = 'some content'
+    expect(tweet).to be_valid
+  end
 
-      it 'when only media is uploaded' do
-        path = File.open(Rails.root.join('sample_media', 'eye.jpg'))
-        image = fixture_file_upload(path, 'image/jpeg')
-        tweet.media.attach(image)
-        tweet.save
+  it 'when only media is uploaded' do
+    path = File.open(Rails.root.join('sample_media', 'eye.jpg'))
+    image = fixture_file_upload(path, 'image/jpeg')
+    tweet.media.attach(image)
+    tweet.save
 
-        expect(tweet).to be_valid
-      end
-    end
+    expect(tweet).to be_valid
+  end
+end
 ```
