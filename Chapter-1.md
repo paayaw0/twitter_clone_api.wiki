@@ -87,7 +87,7 @@ bundle exec rspec
 ```
 
 command in your terminal to see if everything works. If so, you should see the following output:
-![Alt text](image.png)
+![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image.png)
 
 
 ## Data Modeling
