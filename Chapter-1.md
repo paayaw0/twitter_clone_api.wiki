@@ -132,9 +132,9 @@ We start with the Tweet model.
 The tweet model is the central piece of the entire app. Everything else in the app, including the users(added later on) will revolve around this central piece. So it is important to get this bit right on the onset. 
 
 A tweet will be the primary medium of communication between users and the larger social network. So for it to be useful it will have the following attributes
-    • content-usually text
-    • media-image, gif, video, etc
-    • create and update timestamp(automatically created for us by active record)
+• content-usually text
+• media-image, gif, video, etc
+• create and update timestamp(automatically created for us by active record)
 
 That’s it! Simple! But enough to convey a user’s message. As we go along this tutorial you will see that this entity will accumulate more attributes but we won’t get ahead of ourselves. At the moment we just need to allow users to create a tweet to convey information.
 
