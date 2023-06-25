@@ -9,7 +9,7 @@ This includes setting up the database and configuring your testing framework. In
   unsaved instances, attribute hashes, and stubbed objects), and support for multiple factories for the same class (user, admin_user, and 
   so on), including factory inheritance.
 
-This tutorial uses `Ruby-3.2.0` and `Rails 7.0.5`.
+This tutorial uses `Ruby-3.2.0` and `Rails 7.0.5`. Make sure to have at least Ruby version 2.7 or newer installed on your system as Rails 7 requires it. 
 
 First things first, create a directory(give it any name) and run the following command:
 
