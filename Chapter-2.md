@@ -153,3 +153,7 @@ Put the code below in the block that tests the POST action
       end
     end
 ```
+
+When you run the entire test suite, everything should pass. We now are sure that users can create a valid tweet and when the tweet has a media attached, it is of image type.
+
+## Manual Testing with Postman REST Client
