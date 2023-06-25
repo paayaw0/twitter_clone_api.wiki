@@ -166,5 +166,32 @@ Now that you know how to send requests using POSTMAN, let's try it out with our 
 ```
 rails server
 ```
+Then in POSTMAN, put the following request url in POSTMAN
 
+(insert screen shot here of first get request)
+
+As you can see there is only the empty array returned in the response body. Also on the far right is the status of the response body, which is the expected **200 OK** status code. This means our request was successful, we just don't have any tweets. So let's manually create one using POSTMAN.
+
+First type in 
+
+```
+localhost:3000/tweets
+```
+
+in POSTMAN and change the request type to POST as shown below and click send.
+
+(insert screen shot of post request)
+
+As you can see we have something returned and it's a validation error message telling us that our tweet can't be blank. Our validation is working. 
+
+Let's create a valid tweet. We will create another post request and copy the following code in the body
+
+```
+ {
+    "content": "My first tweet"
+ }
+```
+
+
+ 
 ## Extend validation of images to include size limit
