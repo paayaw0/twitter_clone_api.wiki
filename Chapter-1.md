@@ -116,11 +116,11 @@ A thread is a series of linked tweets.
 - **User** has_many **:follows** through **:followings**
 - **Following** belongs_to **:follower**, **Following** belongs_to **:follow**
 - **User** has_many **:bookmarks**, **Bookmark** belongs_to **:user**
-- **Tweet** has_many **:replies**, **Reply** belongs_to :tweet
-- tweet has_many :likes, like belongs_to :user
-- tweet has_many :retweets(self-referential, an original tweet will not have a link, a retweet will, allows you to follow a chain of retweets like a linked list), also scoped per user, I.e this tweet can have many retweets but one retweet per user
-- tweet has_many :bookmarks, :bookmark belongs_to :tweet
-- Each tweet will have an attribute called thread_link that links to another tweet in the thread. The shortest thread consists of just 2 tweets.
+- **Tweet** has_many **:replies**, **Reply** belongs_to **:tweet**
+- **Tweet** has_many **:likes**, **Like** belongs_to **:user**
+- **Tweet** has_many **:retweets**(scoped per user, I.e this tweet can have many retweets but one retweet per user
+- **Tweet** has_many **:bookmarks**, **Bookmark** belongs_to **:tweet**
+- Each tweet will have an attribute called **thread_link** that links to another tweet in the thread. The shortest thread consists of just 2 tweets.
 
 Even though the above may seem straight forward you have to remember that replies, retweets, quotes are all tweets-the same entity essentially. So we will have to architect the relationship between all of them knowing that they are essentially the same thing but with slight variation. Rails' active record allows us to model this easily and nicely and we will get to see how in the coming chapters.
 
