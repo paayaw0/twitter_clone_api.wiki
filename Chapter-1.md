@@ -107,7 +107,7 @@ A user can have many followers and can also follow other users too(followings).
 A thread is a series of linked tweets.
 
 ## Summary of Data modeling
-- user has_one :account, account belongs_to :user
+- **User** has_one **:account**, **Account** belongs_to **:user**
 - user has_many :replies, replies belongs_to :user
 - user has_many likes, like belongs_to :user
 - user has_many :retweets(but scoped to one per tweet), retweet    belongs_to :user
