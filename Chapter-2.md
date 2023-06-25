@@ -110,3 +110,50 @@ end
 Now, we can run our tests and see that they all pass.
 
 ![](/placeholder/media_validation.png)
+
+Now we have a simple validation for supported media type at the model level. We will surely come back and extend the validation to include restrictions on file size, support for extra mime types and their respective validations(eg, video or audio length/size)
+
+Let now go into our request specs and add scenarios where media is attached.
+We will write a new set of scenarios testing how the application supports various mime types. 
+Put the code below in the block that tests the POST action
+
+```ruby
+  describe 'POST #create' do
+   ***code ommitted***
+
+    context 'when image is uploaded' do
+      context 'that is supported' do
+        let!(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
+        let!(:image_file) { Rack::Test::UploadedFile.new(path, 'image/jpeg') }
+        let!(:valid_params) { { media: image_file } }
+
+        before { post '/tweets', params: valid_params, headers: { "Content-Type": 'Application/json' } }
+
+        it 'should successful attach image to tweet object' do
+          tweet = Tweet.find(json_response['id'])
+          expect(tweet.media).to be_attached
+        end
+
+        it 'should return 201 status for code' do
+          expect(response).to have_http_status(201)
+        end
+      end
+
+      context 'that is not supported' do
+        let!(:path) { File.open(Rails.root.join('sample_media', 'sample_csv.csv')) }
+        let!(:csv_file) { Rack::Test::UploadedFile.new(path, 'text/csv') }
+        let!(:valid_params) { { media: csv_file } }
+
+        before { post '/tweets', params: valid_params, headers: { "Content-Type": 'Application/json' } }
+
+        it 'should not attach image to tweet object' do
+          expect(json_response['message']).to eq('Validation failed: Media is not a supported media type')
+        end
+
+        it 'should return status code of unprocessable_entity' do
+          expect(response).to have_http_status(422)
+        end
+      end
+    end
+  end
+```
