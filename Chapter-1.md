@@ -108,14 +108,15 @@ A thread is a series of linked tweets.
 
 ## Summary of Data modeling
 - **User** has_one **:account**, **Account** belongs_to **:user**
-- user has_many :replies, replies belongs_to :user
-- user has_many likes, like belongs_to :user
-- user has_many :retweets(but scoped to one per tweet), retweet    belongs_to :user
-- user has_many :tweets, :tweet belongs_to :user
-- user  has_many :followers through :followings
-- user has_many :follows through :followings
-- user has_manhy :bookmarks, bookmark belongs_to :user
-- tweet has_many :replies(self-referential), reply belongs_to :tweet
+- **User** has_many **:replies**, **Reply** belongs_to **:user**
+- **User** has_many **:likes**, **Like** belongs_to **:user**
+- **User** has_many **:retweets**(but scoped to one per tweet), **Retweet** belongs_to **:user**
+- **User** has_many **:tweets**, **Tweet** belongs_to **:user**
+- **User**  has_many **:followers** through **:followings**
+- **User** has_many **:follows** through **:followings**
+- **Following** belongs_to **:follower**, **Following** belongs_to **:follow**
+- **User** has_many **:bookmarks**, **Bookmark** belongs_to **:user**
+- **Tweet** has_many **:replies**, **Reply** belongs_to :tweet
 - tweet has_many :likes, like belongs_to :user
 - tweet has_many :retweets(self-referential, an original tweet will not have a link, a retweet will, allows you to follow a chain of retweets like a linked list), also scoped per user, I.e this tweet can have many retweets but one retweet per user
 - tweet has_many :bookmarks, :bookmark belongs_to :tweet
