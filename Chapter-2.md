@@ -166,9 +166,9 @@ Now that you know how to send requests using POSTMAN, let's try it out with our 
 ```
 rails server
 ```
-Then in POSTMAN, put the following request url in POSTMAN
+Then in Postman, put the following request url in
 
-(insert screen shot here of first get request)
+![get request](https://github.com/paayaw0/twitter_clone_api/blob/main/first_get_request.png)
 
 As you can see there is only the empty array returned in the response body. Also on the far right is the status of the response body, which is the expected **200 OK** status code. This means our request was successful, we just don't have any tweets. So let's manually create one using Postman.
 
@@ -180,7 +180,7 @@ localhost:3000/tweets
 
 in Postman and change the request type to **POST** as shown below and click send.
 
-(insert screen shot of post_request)
+![post request](https://github.com/paayaw0/twitter_clone_api/blob/main/post_request.png)
 
 As you can see we have something returned and it's a validation error message telling us that our tweet can't be blank. Our validation is working. 
 
@@ -192,18 +192,26 @@ Let's create a valid tweet. We will create another post request and copy the fol
  }
 ```
 
-(screen shot of second_post_request here)
+![post request](https://github.com/paayaw0/twitter_clone_api/blob/main/second_post_request.png)
 
 As you can see we have something in our response which is our first tweet, with the status code of **201 Created**
 
 Now we can interact with our API knowing that it will give us the expected responses. Go ahead and try to **fetch** a tweet, **update** a tweet, and **delete** a tweet. You should come something similar to the screen shots below.
 
-(fetch a tweet)
-(update a tweet)
-(delete a tweet)
+fetch a tweet
+![fetch a tweet](https://github.com/paayaw0/twitter_clone_api/blob/main/fetch_a_tweet.png)
 
-(post with supported media)
-(post with unsupported media)
+update a tweet
+![update a tweet](https://github.com/paayaw0/twitter_clone_api/blob/main/update_a_tweet.png)
+
+delete a tweet
+![delete tweet](https://github.com/paayaw0/twitter_clone_api/blob/main/delete_a_tweet.png)
+
+post with supported media
+![post with supported media](https://github.com/paayaw0/twitter_clone_api/blob/main/post_with_supported_media.png)
+
+post with unsupported media
+![post with unsupported media](https://github.com/paayaw0/twitter_clone_api/blob/main/post_with_unsupported_media.png)
 
 Nice!!!
 
