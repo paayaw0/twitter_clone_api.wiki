@@ -111,10 +111,10 @@ Now, we can run our tests and see that they all pass.
 
 ![](https://github.com/paayaw0/twitter_clone_api/blob/main/media_validation.png)
 
-Now we have a simple validation for supported media type at the model level. We will surely come back and extend the validation to include restrictions on file size, support for extra mime types and their respective validations(eg, video or audio length/size)
+Now we have a simple validation for supported media type at the model level. We will surely come back and extend the validation to include restrictions on image size, support for extra mime types and their respective validations(eg, video or audio length/size, much much later on)
 
-Let now go into our request specs and add scenarios where media is attached.
-We will write a new set of scenarios testing how the application supports various mime types. 
+Let's now go into our request specs and add scenarios where media is attached.
+We will write a new set of scenarios testing how the application supports various mime types.  For now, we just support images.
 Put the code below in the block that tests the POST action
 
 ```ruby
@@ -157,9 +157,9 @@ Put the code below in the block that tests the POST action
 When you run the entire test suite, everything should pass. We now are sure that users can create a valid tweet and when the tweet has a media attached, it is of image type.
 
 ## Manual Testing with Postman REST Client
-POSTMAN is a platform that allows developers to design, build and test their APIs. It is one of the popular tools out there for interacting with and testing APIs. We would use this tool through out this tutorial. So if you don't have it on your system you can visit [this link](https://learning.postman.com/docs/getting-started/installation-and-updates/) to download and install it on your system. After you have successfully installed it on your system, visit [this link](https://learning.postman.com/docs/getting-started/sending-the-first-request/) to learn how to interact with an API. 
+Postman is a platform that allows developers to design, build and test their APIs. It is one of the popular tools out there for interacting with and testing APIs. We would use this tool through out this tutorial. So if you don't have it on your system you can visit [this link](https://learning.postman.com/docs/getting-started/installation-and-updates/) to download and install it on your system. After you have successfully installed it on your system, visit [this link](https://learning.postman.com/docs/getting-started/sending-the-first-request/) to learn how to interact with an API. 
 
-### Interacting with our Twitter Clone API Using POSTMAN
+### Interacting with our Twitter Clone API Using Postman
 
 Now that you know how to send requests using POSTMAN, let's try it out with our Twitter Clone API. First, in your terminal run the code below to start your Rails server.
 
@@ -170,7 +170,7 @@ Then in POSTMAN, put the following request url in POSTMAN
 
 (insert screen shot here of first get request)
 
-As you can see there is only the empty array returned in the response body. Also on the far right is the status of the response body, which is the expected **200 OK** status code. This means our request was successful, we just don't have any tweets. So let's manually create one using POSTMAN.
+As you can see there is only the empty array returned in the response body. Also on the far right is the status of the response body, which is the expected **200 OK** status code. This means our request was successful, we just don't have any tweets. So let's manually create one using Postman.
 
 First type in 
 
@@ -178,9 +178,9 @@ First type in
 localhost:3000/tweets
 ```
 
-in POSTMAN and change the request type to POST as shown below and click send.
+in Postman and change the request type to **POST** as shown below and click send.
 
-(insert screen shot of post request)
+(insert screen shot of post_request)
 
 As you can see we have something returned and it's a validation error message telling us that our tweet can't be blank. Our validation is working. 
 
@@ -192,7 +192,7 @@ Let's create a valid tweet. We will create another post request and copy the fol
  }
 ```
 
-(screen shot of second post request here)
+(screen shot of second_post_request here)
 
 As you can see we have something in our response which is our first tweet, with the status code of **201 Created**
 
@@ -207,10 +207,12 @@ Now we can interact with our API knowing that it will give us the expected respo
 
 Nice!!!
 
-There is certainly a lot more you can do with POSTMAN so I suggest you read more on its usage.
+There is certainly a lot more you can do with **Postman** so I suggest you read more on its usage.
  
 ## Extend validations: restrict size of images, as well as amount of characters in content of tweet
-We need to extend our validation on tweets to include restricting image sizes and length of texts. Let's start with placing a limit on length of text. We will like to place a limit of 140 characters per tweet. We can specify this limit easily in our model with the `length` helper method Active Record gives us. This validation doesn't have any complex logic so it's fine to put it in your `Tweet` model.
+
+We need to extend our validation on tweets to include restricting image sizes and length of texts. 
+Let's start with placing a limit on length of text. We will like to place a limit of 140 characters per tweet. We can specify this limit easily in our model with the `length` helper method active record gives us. This validation doesn't have any complex logic so it's fine to put it in your `Tweet` model.
 
 We will first write a test case against this. So in your `spec/models/tweet_spec.rb` copy the following code:
 
@@ -252,7 +254,7 @@ Now run your tests. They should pass.
 rspec spec/models/tweets_spec.rb
 ```
 
-Alright. We finally write validation to limit the size of images uploaded. We should permit images as long as they are less than 2MB. 
+Alright. We finally write validation to limit the size of images uploaded. We should permit images as long as they are of size 2MB or less. 
 In our `spec/models/tweets_spec.rb` write the following:
 
 ```ruby
@@ -272,7 +274,7 @@ context '2MB size limit on images' do
     end
   end
 ```
-Then let's create `MediaValidator` class and add this code to it
+Then let's create another custom validator class called `MediaValidator` and add this code to it
 
 ```ruby
 class MediaValidator < ActiveModel::EachValidator
@@ -284,10 +286,12 @@ class MediaValidator < ActiveModel::EachValidator
 end
 ```
 
-In your `Tweet` model, add `media: true` as an extra argument to instruct Active Record to use our newly created custom validation
+In your `Tweet` model, add `media: true` as an extra argument to instruct active record to use our newly created custom validation
 
 ```ruby
 validates :media, allow_blank: true, media_support: true, media: true
 ```
 
 Now run your entire test suite and nothing should break. 
+
+Let's move on to the next chapter.
