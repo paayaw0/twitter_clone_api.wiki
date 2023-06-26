@@ -1,6 +1,6 @@
 ## Testing File Attachments
 
-The previous chapter set the ball rolling with the ability to perform CRUD actions on a tweet. However, even though it is possible to create a tweet with some media type, we don't have the functionality covered in our tests. This chapter will address that. We will also use this chapter to introduce a very handy tool you will need in API development and testing. Postman API is REST Client that allows you to effectively build and test your APIs.
+The previous chapter set the ball rolling with the ability to perform CRUD actions on a tweet. However, even though it is possible to create a tweet with some media type, we don't have the functionality covered in our tests. This chapter will address that. We will also use this chapter to introduce a very handy tool you will need in API development and testing called Postman. Postman is a REST Client that allows you to effectively build, interact with and test your APIs.
 
 ## Media Upload with Active Storage
 Our twitter_clone api in addition to creating a tweet with text content also allows for uploading media which could be in any form(image, gifs, video,etc). This would be a nice thing to have. However, in as much as we want our users to freely express themselves using non-textual media, we need to place some restrictions on the size of images, length of video uploaded, etc.
@@ -17,7 +17,7 @@ context 'should be valid with either attributes present' do
   end
 
   it 'when only media is uploaded' do
-    path = File.open(Rails.root.join('sample_media', 'eye.jpg'))
+    path = File.open(Rails.root.join('sample_media', 'sample_image.jpg'))
     image = fixture_file_upload(path, 'image/jpeg')
     tweet.media.attach(image)
     tweet.save
@@ -27,7 +27,7 @@ context 'should be valid with either attributes present' do
 end
 ```
 
-We will also go ahead and write tests to validate which media types our app will support. For now, just to keep it simple, we will allow users to upload only images. I have gone ahead and created a directory in the root of the application called sample_media(insert path to directory here) with a sample of files of various mime types. We will use these to tests how our app supports the specific types.
+We will also go ahead and write tests to validate which media types our app will support. For now, just to keep it simple, we will allow users to upload only images. I have gone ahead and created a directory in the root of the application called [sample_media](https://github.com/paayaw0/twitter_clone_api/tree/main/sample_media) with a sample of files of various mime types. We will use these to tests how our app supports the specific types.
 
 Let's write spec to test this. 
 
@@ -109,7 +109,7 @@ end
 ```
 Now, we can run our tests and see that they all pass.
 
-![](/placeholder/media_validation.png)
+![](https://github.com/paayaw0/twitter_clone_api/blob/main/media_validation.png)
 
 Now we have a simple validation for supported media type at the model level. We will surely come back and extend the validation to include restrictions on file size, support for extra mime types and their respective validations(eg, video or audio length/size)
 
