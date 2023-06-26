@@ -210,3 +210,44 @@ Nice!!!
 There is certainly a lot more you can do with POSTMAN so I suggest you read more on its usage.
  
 ## Extend validations: restrict size of images, as well as amount of characters in content of tweet
+We need to extend our validation on tweets to include restricting image sizes and length of texts. Let's start with placing a limit on length of text. We will like to place a limit of 140 characters per tweet. We can specify this limit easily in our model with the `length` helper method Active Record gives us. This validation doesn't have any complex logic so it's fine to put it in your `Tweet` model.
+
+We will first write a test case against this. So in your `spec/models/tweet_spec.rb` copy the following code:
+
+```ruby
+context 'character limit to content' do
+    before do
+      tweet.content = 'But I must explain to you how all this mistaken idea of denouncing pleasure
+      and praising pain was born and I will give you a complete account of the system, and 
+      expound the actual teachings of the great explorer of the truth, the master-builder of human happiness. 
+      No one rejects, dislikes, or avoids pleasure itself, because it is pleasure, but because those who do not 
+      know how to pursue pleasure rationally encounter consequences that are extremely painful. Nor again is there 
+      anyone who loves or pursues or desires to obtain pain of itself, because it is pain, but because occasionally 
+      circumstances occur in which toil and pain can procure him some great pleasure. To take a trivial example, which 
+      of us ever undertakes laborious physical exercise, except to obtain some advantage from it? But who has any right 
+      to find fault with a man who chooses to enjoy a pleasure that has no annoying consequences, or one who avoids a pain 
+      that produces no resultant pleasure?'
+    end
+
+    it 'raise error when limit is exceeded' do
+      expect{ tweet.save! }.to raise_error(ActiveRecord::RecordInvalid)
+    end
+
+    it 'tweet object should have error message' do
+      tweet.save
+      expect(tweet.errors.messages[:content].first).to eq('character limit of 140 execeeded!')
+    end
+  end
+```
+
+Now, let's write our validation in our `Tweet` model. 
+
+```ruby
+validates :content, allow_blank: true, length: { maximum: 140, message: 'character limit of 140 exceeded!' }
+```
+
+Now run your tests. They should pass.
+
+```
+rspec spec/models/tweets_spec.rb
+```
