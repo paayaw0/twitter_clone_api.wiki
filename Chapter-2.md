@@ -251,3 +251,43 @@ Now run your tests. They should pass.
 ```
 rspec spec/models/tweets_spec.rb
 ```
+
+Alright. We finally write validation to limit the size of images uploaded. We should permit images as long as they are less than 2MB. 
+In our `spec/models/tweets_spec.rb` write the following:
+
+```ruby
+context '2MB size limit on images' do
+    let(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
+    let(:image) { fixture_file_upload(path, 'image/jpeg') }
+
+    before { tweet.media.attach(image) }
+
+    it 'raises error when size limit is exceeded' do
+      expect{ tweet.save! }.to raise_error(ActiveRecord::RecordInvalid)
+    end
+
+    it 'tweet object should have error message' do
+      tweet.save
+      expect(tweet.errors.messages[:media].first).to eq('image size exceeds the 2MB limit!')
+    end
+  end
+```
+Then let's create `MediaValidator` class and add this code to it
+
+```ruby
+class MediaValidator < ActiveModel::EachValidator
+  def validate_each(tweet, attribute, value)
+    return unless value.attachment.blob.byte_size > 2.megabytes
+
+    tweet.errors.add attribute, 'image size exceeds the 2MB limit!'
+  end
+end
+```
+
+In your `Tweet` model, add `media: true` as an extra argument to instruct Active Record to use our newly created custom validation
+
+```ruby
+validates :media, allow_blank: true, media_support: true, media: true
+```
+
+Now run your entire test suite and nothing should break. 
