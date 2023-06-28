@@ -95,7 +95,7 @@ Now, in our `tweet.rb` file, we can add this line to make use of our new custom 
 ```ruby
 validates :media, allow_blank: true, media_support: true
 ```
-Note that the allow_blank options is set to true to allow for the tweet not have this attribute present. The other option, `media_support: true` tells active record to use the `MediaSupportValidator` class. Your `Tweet` model should now look like this.
+Note that the `allow_blank` options is set to true to allow for the tweet not have this attribute present. The other option, `media_support: true` tells active record to use the `MediaSupportValidator` class. Your `Tweet` model should now look like this.
 
 ```ruby
 class Tweet < ApplicationRecord
