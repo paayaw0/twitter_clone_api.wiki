@@ -133,9 +133,9 @@ We start with the Tweet model.
 The tweet model is the central piece of the entire app. Everything else in the app, including the users(added later on) will revolve around this central piece. So it is important to get this bit right on the onset. 
 
 A tweet will be the primary medium of communication between users and the larger social network. So for it to be useful it will have the following attributes
-• content-usually text
-• media-image, gif, video, etc
-• create and update timestamp(automatically created for us by active record)
+- content-usually text
+- media-image, gif, video, etc
+- create and update timestamp(automatically created for us by active record)
 
 That’s it! Simple! But enough to convey a user’s message. As we go along this tutorial you will see that this entity will accumulate more attributes but we won’t get ahead of ourselves. At the moment we just need to allow users to create a tweet to convey information.
 
@@ -154,7 +154,7 @@ rails db:migrate && rails db:migrate RAILS_ENV=test
 ```
 
 
-Note here that we ran the command for the second time specifying the test environment. We want our test database to be consistent with our development database.
+Note here that we ran the command for the second time specifying the test environment because we want our test database to be consistent with our development database.
 
 Now that we have our database setup, let’s write some tests. Before we do, we need to discuss what a tweet should entail. For a tweet to have any meaning, we must ensure that it has at least one of the 2 attributes set to a value. A tweet could have either just text, media(photo, gif, video, etc) or both. We should not allow empty tweets, that is, tweets with neither attributes set to a value. The whole purpose of this social network we are trying to build is to allow users to communicate something meaningful to each other and empty tweets fail to serve this purpose so we won’t allow it. To ensure this we need to write some validation logic. 
 
@@ -236,7 +236,9 @@ We need to develop the ability for users to do the following regarding tweets:
 - edit a tweet
 - show a tweet
 - show a list of tweets
-- delete a tweet 
+- delete a tweet
+
+ 
 These are typical CRUD(create, read, update and delete) actions
 
 To proceed, we have to generate a controller and setup some routes. Also, The spec/requests directory will be created for us when we execute the rails generator. This is where we will test our endpoints.
