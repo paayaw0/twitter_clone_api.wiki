@@ -43,14 +43,14 @@ end
 
 
 We must configure a couple of the gems to get them to work properly.
-For RSspec, run the following command
+For **RSspec**, run the following command
 
 ```
   rails g rspec:install
 ```
 
 
-For database_cleaner gem, add the following code to the `rails_helper.rb` file inside the RSpec configure block
+For **database_cleaner** gem, add the following code to the `rails_helper.rb` file inside the RSpec configure block
 
 ```ruby
   config.before(:suite) do
@@ -65,14 +65,14 @@ For database_cleaner gem, add the following code to the `rails_helper.rb` file i
   end
 ```
 
-For factory_bot gem add the following to the rails_helper.rb inside the RSpec configure block
+For **factory_bot **gem add the following to the `rails_helper.rb` inside the RSpec configure block
 
 ```ruby
 config.include FactoryBot::Syntax::Methods
 ```
 
 
-For shoulda-matchers gem add to the `rails_helper.rb` outside the RSpec configure block
+For **shoulda-matchers** gem add to the `rails_helper.rb` outside the RSpec configure block
 
 ```ruby
 Shoulda::Matchers.configure do |config|
