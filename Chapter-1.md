@@ -100,7 +100,7 @@ So first, we need to identify what these entities should be and then establish h
 
 
 ## Brief Description of Specs
-The application will allow users to create a profile which will be approved/verified via email. The authentication process will either be manual email input or via any of the Oauth providers, eg Google, Microsoft, etc.
+The application will allow users to create a profile which will be approved/verified via email or sms(phone number). The authentication process will either be manual email input or via any of the Oauth providers, eg Google, Microsoft, etc.
 
 A verified user can tweet content with a set character limit. A tweet comprise of content in the form of text, and can include emojis, images and gifs. A tweet can have retweets, likes, replies, quotes and bookmarks.
 
