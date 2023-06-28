@@ -250,7 +250,7 @@ Let’s generate our controller
 rails g controller Tweets index show create update destroy --skip-routes
 ```
 
-We added the `-–skip-routes` option to prevent rails from polluting our `config/routes.rb` file with routes for each of the actions we created in the `TweetsController`. We will use the handy `resources` method
+We added the `-–skip-routes` option to prevent rails from polluting our `config/routes.rb` file with routes for each of the actions we created in the `TweetsController`. We will use the handy `resources` method in our `config/routes.rb` which will instruct Rails to generate our routes for us.
 
 ```ruby
 Rails.application.routes.draw do
