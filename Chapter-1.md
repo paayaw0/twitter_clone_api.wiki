@@ -2,10 +2,10 @@
 
 This includes setting up the database and configuring your testing framework. In this tutorial we will use postgresql for our database and RSpec as our testing framework. We will also include the following gems related to testing
 
-+ database_cleaner - to ensure clean state during tests
-+ shoulda_matchers - provides RSpec- and Minitest-compatible one-liners to test common Rails functionality that, if written by hand, 
++ **database_cleaner** - to ensure clean state during tests
++ **shoulda_matchers** - provides RSpec- and Minitest-compatible one-liners to test common Rails functionality that, if written by hand, 
   would be much longer, more complex, and error-prone.
-+ factory_bot - a fixtures replacement with a straightforward definition syntax, support for multiple build strategies (saved instances, 
++ **factory_bot** - a fixtures replacement with a straightforward definition syntax, support for multiple build strategies (saved instances, 
   unsaved instances, attribute hashes, and stubbed objects), and support for multiple factories for the same class (user, admin_user, and 
   so on), including factory inheritance.
 
