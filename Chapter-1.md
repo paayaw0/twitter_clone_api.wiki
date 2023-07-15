@@ -391,7 +391,7 @@ RSpec.describe 'Tweets', type: :request do
 end
 ```
 
-To get the tests to pass we need to write out the methods corresponding to the CRUD methods. Put copy the code below in the `controllers/tweets_controller.rb` file
+To get the tests to pass we need to write out the methods corresponding to the CRUD methods. Copy the code below in the `controllers/tweets_controller.rb` file
 
 ```ruby
 class TweetsController < ApplicationController
