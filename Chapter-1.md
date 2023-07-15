@@ -65,7 +65,7 @@ For **database_cleaner** gem, add the following code to the `rails_helper.rb` fi
   end
 ```
 
-For **factory_bot **gem add the following to the `rails_helper.rb` inside the RSpec configure block
+For **factory_bot** gem add the following to the `rails_helper.rb` inside the RSpec configure block
 
 ```ruby
 config.include FactoryBot::Syntax::Methods
