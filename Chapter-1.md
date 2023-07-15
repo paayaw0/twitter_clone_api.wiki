@@ -663,4 +663,4 @@ Now run the tests. All green!
 ![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/image-4.png)
 
 We are done with chapter 1!
-Before we move on to the next chapter, I’m sure you noticed that we didn’t test the ability to add media. That is a bit more complicated and so deserves it’s own chapter.
+Before we move on to the next chapter, I’m sure you noticed that we didn’t test the ability to add media. That is a bit more complicated and so deserves it’s [own chapter](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-2).
