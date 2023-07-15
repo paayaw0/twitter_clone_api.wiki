@@ -302,4 +302,4 @@ validates :media, allow_blank: true, media_support: true, media: true
 
 Now run your entire test suite and nothing should break. 
 
-Let's move on to the next chapter.
+Let's move on to the [next chapter](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-3).
