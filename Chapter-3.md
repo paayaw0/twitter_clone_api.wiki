@@ -406,4 +406,5 @@ we can be a bit more precise and skip only retweets since they are the only type
 ```ruby
   validates_with TweetValidator, unless: proc { |tweet| tweet.is_retweet? }
 ```
+Good. We are left with the final stretch for this chapter.
 ## Likes, Bookmark
