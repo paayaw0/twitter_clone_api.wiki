@@ -390,4 +390,17 @@ Don't forget to set up a tweet for these methods in the `before_action` filter. 
 ```ruby
   before_action :set_tweet, only: %i[show update destroy retweet quote_tweet reply_tweet]
 ```
+
+Run your entire test suite and all should pass.
+
+Before we move on we have to go back to our `Tweet` model and make a slight modification to the option that skips the `TweetValidator`. In the line where we skip the custom validation
+
+```ruby
+  validates_with TweetValidator, unless: proc { |tweet| tweet.tweet_id.presence }
+```
+we can be a bit more precise and skip only retweets since they are the only type of tweet that can be blank. We don't want blank replies or quote tweets.
+
+```ruby
+  validates_with TweetValidator, unless: proc { |tweet| tweet.is_retweet? }
+```
 ## Likes, Bookmark
