@@ -10,6 +10,7 @@ But taking a step back we would realize that a quote tweet is in fact a retweet 
 We also noted that retweets, just as replies and quotes, are actually tweets. This means it will be the wrong approach to create them as separate entities. The approach involve establishing the relationships as described above but using the same entity tweet.
 This is possible with [self-joins](https://guides.rubyonrails.org/association_basics.html#self-joins). This is where you have a situation where an entity has a relationship with itself. Let's see how this is achieved in Rails. First, we write tests. 
 
+### Retweets
 We will first test that such an association is defined in the model and then tests the actual association creation.
 
 ```ruby
@@ -57,7 +58,7 @@ Now, we can manually test this inside our rails console to verify if we can crea
 
 ![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/test_retweets.png)
 
-## A small issue with retweets
+### A small issue with retweets
 You will notice that when you try to manually retweet a tweet without content or media attributes present the custom validation against blank tweet kicks in.
 ![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/slight_issue_with_retweets.png)
 
@@ -125,6 +126,7 @@ When you run your tests they should all pass.
 
 Run your tests once again and they should all pass.
 
+### Replies
 Let's now look at replies.
 A reply to a tweet is also a tweet. This means replies will have a similar relationship with a tweet as retweets. A tweet can can have many replies and reply will belong to a tweet. 
 
@@ -209,8 +211,10 @@ Now in your rails console you can manually create a retweet, or a reply. When yo
 We now return to our `TweetsController` and make a few changes. 
 We will create separate endpoints for each type of tweet. That is, `/tweets/:id/quote_tweets` for a `QuoteTweet`, `/tweets/:id/replies` for a `Reply` and we will leave `/tweets/:id/retweets` as it is to handle only retweets. But before we do that, let's declare the association between a tweet and a quote tweet. So in our `tweet_spec.rb` copy this code
 
+### Quote Tweets
+
 ```ruby
-  it { should have_many(:retweets).conditions(is_quote_tweet: true).dependent(:destroy).class_name('Tweet').with_foreign_key('tweet_id') }
+  it { should have_many(:quote_tweets).conditions(is_quote_tweet: true).dependent(:destroy).class_name('Tweet').with_foreign_key('tweet_id') }
 ``` 
 
 And now in the `Tweet` model copy this code
