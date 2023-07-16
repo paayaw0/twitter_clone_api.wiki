@@ -416,7 +416,7 @@ First, we write tests.
 
 Let's generate the `Like` model and that will automatically generate the corresponding spec file to write our tests in.
 
-```ruby
+```
   bin/rails g model Like tweet:references
 ```
 
