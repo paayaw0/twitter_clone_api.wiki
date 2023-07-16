@@ -334,8 +334,8 @@ In your `requests/tweets_spec.rb` file put in the following code snippet
         post "/tweets/#{tweet1.id}/quote_tweets", params: valid_params, headers: { "Content-Type": 'Application/json' }
       end
 
-      it 'should successful attach image to retweet' do
-        retweet = tweet1.retweets.find(json_response['id'])
+      it 'should successful attach image to quote tweet' do
+        retweet = tweet1.quote_tweets.find(json_response['id'])
         expect(retweet.media).to be_attached
       end
 
@@ -358,12 +358,78 @@ In your `requests/tweets_spec.rb` file put in the following code snippet
         post "/tweets/#{tweet1.id}/quote_tweets", params: valid_params, headers: { "Content-Type": 'Application/json' }
       end
 
-      it 'should successful attach image to retweet' do
-        retweet = tweet1.retweets.find(json_response['id'])
+      it 'should successful attach image to quote tweet' do
+        retweet = tweet1.quote_tweets.find(json_response['id'])
         expect(retweet.media).to be_attached
       end
 
-      it 'should return created retweet' do
+      it 'should return created quote tweet' do
+        expect(json_response['content']).to eq(valid_params[:content])
+      end
+
+      it 'should return 201 status for code' do
+        expect(response).to have_http_status(201)
+      end
+    end
+  end
+
+  describe 'POST #reply_tweet' do
+    context 'Reply tweet with some content' do
+      valid_params = { content: 'I want to explore the internals of Ruby' }
+
+      before do
+        post "/tweets/#{tweet1.id}/replies", params: valid_params.to_json,
+                                              headers: { "Content-Type": 'Application/json' }
+      end
+
+      it 'should return 201 status for code' do
+        expect(response).to have_http_status(201)
+      end
+
+      it 'should return created reply to tweet' do
+        expect(json_response['content']).to eq(valid_params[:content])
+      end
+    end
+
+    context 'Reply tweet with just media' do
+      let!(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
+      let!(:image_file) { fixture_file_upload(path, 'image/jpeg') }
+      let!(:valid_params) { { media: image_file } }
+
+      before do
+        post "/tweets/#{tweet1.id}/replies", params: valid_params, headers: { "Content-Type": 'Application/json' }
+      end
+
+      it 'should successful attach image to reply a tweet' do
+        retweet = tweet1.replies.find(json_response['id'])
+        expect(retweet.media).to be_attached
+      end
+
+      it 'should return 201 status for code' do
+        expect(response).to have_http_status(201)
+      end
+    end
+
+    context 'Reply tweet with both content and media' do
+      let!(:path) { File.open(Rails.root.join('sample_media', 'sample_image.jpg')) }
+      let!(:image_file) { fixture_file_upload(path, 'image/jpeg') }
+      let!(:valid_params) do
+        {
+          media: image_file,
+          content: 'I want to explore the internals of Ruby'
+        }
+      end
+
+      before do
+        post "/tweets/#{tweet1.id}/replies", params: valid_params, headers: { "Content-Type": 'Application/json' }
+      end
+
+      it 'should successful attach image to reply a tweet' do
+        retweet = tweet1.replies.find(json_response['id'])
+        expect(retweet.media).to be_attached
+      end
+
+      it 'should return created reply to a tweet' do
         expect(json_response['content']).to eq(valid_params[:content])
       end
 
@@ -378,9 +444,11 @@ Then in your `config/routes.rb` file define the endpoint to quote a tweet.
 
 ```ruby
   post "/tweets/:id/quote_tweets", to: "tweets#quote_tweet", as: :quote_tweets
+  post "/tweets/:id/replies", to: "tweets#reply_tweet", as: :replies
+end
 ```
 
-Now in your `tweets_controller.rb` define the `quote_tweet` method with appropriate logic
+Now in your `tweets_controller.rb` define both the `quote_tweet` and `reply_tweet` methods with appropriate logic
 
 ```ruby
   def quote_tweet
@@ -389,5 +457,18 @@ Now in your `tweets_controller.rb` define the `quote_tweet` method with appropri
   rescue ActiveRecord::RecordInvalid => e
     json_response({ message: e.message }, :unprocessable_entity)
   end
+
+  def reply_tweet
+    @retweet = @tweet.replies.create!(tweet_params)
+    json_response(@retweet, :created)
+  rescue ActiveRecord::RecordInvalid => e
+    json_response({ message: e.message }, :unprocessable_entity)
+  end
+```
+
+Don't forget to set up a tweet for these methods in the `before_action` filter. It should look like this
+
+```ruby
+  before_action :set_tweet, only: %i[show update destroy retweet quote_tweet reply_tweet]
 ```
 ## Likes, Bookmark
