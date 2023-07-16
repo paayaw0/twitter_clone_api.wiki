@@ -407,4 +407,201 @@ we can be a bit more precise and skip only retweets since they are the only type
   validates_with TweetValidator, unless: proc { |tweet| tweet.is_retweet? }
 ```
 Good. We are left with the final stretch for this chapter.
+
 ## Likes, Bookmark
+### Likes
+Likes are a bit straight forward. Not a lot going on when a user likes a tweet. The relationship between a tweet and a like is that of `has_many` and `belongs_to`. That is, a tweet has many likes and a like belongs to a tweet. So let's get to creating the like functionality.
+
+First, we write tests.
+
+Let's generate the `Like` model and that will automatically generate the corresponding spec file to write our tests in.
+
+```ruby
+  bin/rails g model Like tweet:references
+```
+
+This will produce the following migration file
+
+```ruby
+class CreateLikes < ActiveRecord::Migration[7.0]
+  def change
+    create_table :likes do |t|
+      t.references :tweet, null: false, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end
+```
+
+Run the migration to add the `likes` table to the database schema.
+
+In the `like_spec.rb` copy this code
+
+```ruby
+  let(:like) { build(:like) }
+
+  context 'test associations' do
+    it { should belong_to(:tweet) }
+  end
+```
+
+In the `tweet_spec.rb` add the following code to the test associations context block
+
+```ruby
+   it { should have_many(:likes).dependent(:destroy) }
+```
+
+and then in the `tweet.rb` you add this
+
+```ruby
+  has_many :likes, dependent: :destroy
+```
+
+With the association in place, we can create an endpoint to expose the ability to create likes for a tweet.
+But which controller do we want to handle this-the creation of a like? I'll say a separate `LikesController` is more appropriate. So let's create that controller
+
+```
+  bin/rails g controller Likes create --skip-routes
+```
+As usual, we write tests.
+
+In the `spec/requests/likes_spec.rb` copy this code.
+
+```ruby
+  let!(:tweet1) { create(:tweet, content: 'I love Rails') }
+
+  describe 'POST #create' do
+    let(:valid_params)  { { tweet_id: tweet1.id } }
+
+    before { post '/likes', params: valid_params.to_json, headers: { 'Content-Type': 'Application/json' } }
+
+    it 'should return 201 status code' do
+      expect(response).to have_http_status(201)
+    end
+
+    it 'should return created like' do
+      expect(json_response['id']).to eq(tweet1.likes.first.id)
+      expect(json_response['tweet_id']).to eq(tweet1.id)
+    end
+  end
+```
+
+And then in the `likes_controller.rb` copy this code
+
+```ruby
+  def create
+    tweet = Tweet.find(likes_params[:tweet_id])
+
+    like = tweet.likes.create!
+    json_response(like, :created)
+  rescue ActiveRecord::RecordInvalid => e
+    json_response({ message: e.message }, :unprocessable_entity)
+  end
+
+  private
+
+  def likes_params
+    params.require(:like).permit(:tweet_id)
+  end
+```
+
+As you can see, we need to pass the tweet id in the body of post request to like the correct tweet. This allows us to maintain the `/likes` endpoint and also not nesting the routes in the `config/routes.rb` file
+
+### Bookmark
+
+Bookmarking a tweet will follow something similar to liking a tweet. It has the same relationship with tweet just as the `Like` model has.
+
+First we generate the Bookmark model
+
+```
+  bin/rails g model Bookmark tweet:references
+```
+
+and then run the migration to add bookmarks to the database.
+
+In `bookmark_spec.rb`, copy this code 
+
+```ruby
+   let(:bookmark) { build(:bookmark) }
+
+  context 'test associations' do
+    it { should belong_to(:tweet) }
+  end
+```
+
+Let's test the has_many association with bookmarks in `tweet_spec.rb`
+
+```ruby
+  it { should have_many(:bookmarks).dependent(:destroy) }
+```
+
+and then in the `Tweet` model we define the association
+
+```ruby
+  has_many :bookmarks, dependent: :destroy
+```
+
+
+Let's now expose this functionality via an endpoint
+
+Generate the `BookmarksController`
+
+```
+  bin/rails g controller Bookmarks create --skip-routes
+```
+
+
+First, write test case in `spec/requests/bookmarks_spec.rb`
+
+```ruby
+RSpec.describe "Bookmarks", type: :request do
+  let!(:tweet1) { create(:tweet, content: 'I love Rails') }
+
+  describe 'POST #create' do
+    let!(:valid_params)  { { tweet_id: tweet1.id } }
+
+    before { post '/bookmarks', params: valid_params.to_json, headers: { "Content-Type": "Application/json" } }
+
+    it 'should return 201 status code' do
+      expect(response).to have_http_status(201)
+    end
+
+    it 'should return created bookmark' do
+      expect(json_response['id']).to eq(tweet1.bookmarks.first.id)
+      expect(json_response['tweet_id']).to eq(tweet1.id)
+    end
+  end
+end
+```
+
+Inside the `bookmarks_controller.rb` add the ability to like a tweet.
+
+```ruby
+  def create
+    tweet = Tweet.find(bookmarks_params[:tweet_id])
+
+    bookmark = tweet.bookmarks.create!
+    json_response(bookmark, :created)
+  rescue ActiveRecord::RecordInvalid => e
+    json_response({ message: e.message }, :unprocessable_entity)
+  end
+
+  private
+
+  def bookmarks_params
+    params.require(:bookmark).permit(:tweet_id)
+  end
+```
+
+and finally in the `routes.rb` setup the endpoint to expose this functionality
+
+```ruby
+  resources :bookmarks, only: [:create]
+```
+
+Running your entire test suite should indicate all green!
+
+Yay!
+
+  
