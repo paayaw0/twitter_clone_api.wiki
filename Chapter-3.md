@@ -208,10 +208,10 @@ Run the migration to add these columns to the `tweets` table. Then in your `Twee
 
 Now in your rails console you can manually create a retweet, or a reply. When you now fetch retweets or replies to a tweet, you will see the correct set of tweets with the appropriate boolean column set to true will be returned. This is good.
 
+### Quote Tweets
+
 We now return to our `TweetsController` and make a few changes. 
 We will create separate endpoints for each type of tweet. That is, `/tweets/:id/quote_tweets` for a `QuoteTweet`, `/tweets/:id/replies` for a `Reply` and we will leave `/tweets/:id/retweets` as it is to handle only retweets. But before we do that, let's declare the association between a tweet and a quote tweet. So in our `tweet_spec.rb` copy this code
-
-### Quote Tweets
 
 ```ruby
   it { should have_many(:quote_tweets).conditions(is_quote_tweet: true).dependent(:destroy).class_name('Tweet').with_foreign_key('tweet_id') }
@@ -225,7 +225,6 @@ And now in the `Tweet` model copy this code
            class_name: 'Tweet',
            foreign_key: 'tweet_id'
 ```
-
 
 In your `requests/tweets_spec.rb` file put in the following code snippet
 
