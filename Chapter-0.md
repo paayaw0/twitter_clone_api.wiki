@@ -2,7 +2,7 @@
 
 This includes setting up the database and configuring your testing framework. In this tutorial we will use postgresql for our database and RSpec as our testing framework. We will also include the following gems related to testing
 
-+ **database_cleaner** - to ensure clean state during tests
++ **database_cleaner** - to ensure clean state during and in-between tests
 + **shoulda_matchers** - provides RSpec- and Minitest-compatible one-liners to test common Rails functionality that, if written by hand, 
   would be much longer, more complex, and error-prone.
 + **factory_bot** - a fixtures replacement with a straightforward definition syntax, support for multiple build strategies (saved instances, 
@@ -11,7 +11,7 @@ This includes setting up the database and configuring your testing framework. In
 
 This tutorial uses `Ruby-3.2.0` and `Rails 7.0.5`. Make sure to have at least  [Ruby version 2.7 or newer installed on your system](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rvm-on-ubuntu-20-04) as Rails 7 requires it. Also make sure you have [postgresql installed on your system](https://www.digitalocean.com/community/tutorials/how-to-install-postgresql-on-ubuntu-20-04-quickstart).
 
-First things first, create a directory(give it any name) and run the following command:
+First things first, create a directory(give it any name, I call mine twitter_clone_api) and run the following commands:
 
 ```
 mkdir rails_api_project
@@ -24,7 +24,7 @@ cd twitter_clone_api
 
 rails db:create
 ```
-The above series of commands creates your new rails api project with a given directory structure. The last command creates both our development and test databases.
+The above series of commands will create your new rails api project with a given directory structure typical of any Rails API project. The last command creates both our development and test databases.
 
 Now let’s go ahead and add these gems into the Gemfile and run bundle command again in the terminal.
 
@@ -98,11 +98,10 @@ We are attempting to build a simple version of a complex system. In the real-wor
 
 So first, we need to identify what these entities should be and then establish how they will relate to each other. 
 
+## Brief Description of Relationship between Entities
+The application will allow users to create a profile which will be approved/verified via email or sms(phone number). The authentication process will either be manual email and password input, passwordless or via any of the Oauth providers, eg Google, Microsoft, etc.
 
-## Brief Description of Specs
-The application will allow users to create a profile which will be approved/verified via email or sms(phone number). The authentication process will either be manual email input or via any of the Oauth providers, eg Google, Microsoft, etc.
-
-A verified user can tweet content with a set character limit. A tweet comprise of content in the form of text, and can include emojis, images and gifs. A tweet can have retweets, likes, replies, quotes and bookmarks.
+A verified user can tweet content with a set character limit. A tweet comprises of content in the form of text, and can include emojis, images and gifs. A tweet can have retweets, likes, replies, quotes and bookmarks.
 
 A user can have many followers and can also follow other users too(followings).
 A thread is a series of linked tweets.
@@ -137,7 +136,7 @@ A tweet will be the primary medium of communication between users and the larger
 - media-image, gif, video, etc
 - create and update timestamp(automatically created for us by active record)
 
-That’s it! Simple! But enough to convey a user’s message. As we go along this tutorial you will see that this entity will accumulate more attributes but we won’t get ahead of ourselves. At the moment we just need to allow users to create a tweet to convey information.
+Enough to convey a user’s message. As we go along this tutorial you will see that this entity will accumulate more attributes but we won’t get ahead of ourselves. At the moment we just need to allow users to create a tweet to convey information.
 
 We will begin by creating a model called tweet with the attributes listed above and some validations.
 Copy the code below in the terminal to create the model
