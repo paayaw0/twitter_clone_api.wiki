@@ -154,7 +154,7 @@ Put the code below in the block that tests the POST action
     end
 ```
 
-When you run the entire test suite, everything should pass. We now are sure that users can create a valid tweet and when the tweet has a media attached, it is of image type.
+When you run the entire test suite, everything should pass. We now are sure that users can create a valid tweet and when the tweet has a media attached of image type.
 
 ## Manual Testing with Postman REST Client
 Postman is a platform that allows developers to design, build and test their APIs. It is one of the popular tools out there for interacting with and testing APIs. We would use this tool through out this tutorial. So if you don't have it on your system you can visit [this link](https://learning.postman.com/docs/getting-started/installation-and-updates/) to download and install it on your system. After you have successfully installed it on your system, visit [this link](https://learning.postman.com/docs/getting-started/sending-the-first-request/) to learn how to interact with an API. 
@@ -302,4 +302,4 @@ validates :media, allow_blank: true, media_support: true, media: true
 
 Now run your entire test suite and nothing should break. 
 
-Let's move on to the [next chapter](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-3).
+Let's move on to the [next chapter](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-2).
