@@ -600,4 +600,6 @@ Running your entire test suite should indicate all green!
 
 Yay!
 
+On to [chapter 3](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-3)
+
   
