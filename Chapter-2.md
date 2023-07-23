@@ -7,11 +7,11 @@ In [chapter 0](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-0#summa
 
 But taking a step back we would realize that a quote tweet is in fact a retweet with content and/or media present. A retweet therefore is a tweet that cannot have neither content or media set to anything. But hold on! Won't this break our earlier validation for tweet? We established earlier on that a valid tweet is a tweet with either attribute set to a value. How do we get around this? We will see in a bit.
 
-We also noted that retweets, just as replies and quotes, are actually tweets. This means it will be the wrong approach to create them as separate entities. The approach involve establishing the relationships as described above but using the same entity tweet.
+We also noted that retweets, just as replies and quotes, are actually tweets. This means it will be the wrong approach to create them as separate entities. The approach involve establishing the relationships as described above but using the same entity-tweet.
 This is possible with [self-joins](https://guides.rubyonrails.org/association_basics.html#self-joins). This is where you have a situation where an entity has a relationship with itself. Let's see how this is achieved in Rails. First, we write tests. 
 
 ### Retweets
-We will first test that such an association is defined in the model and then tests the actual association creation.
+We will first test that such an association is defined in the model.
 
 ```ruby
 context 'test associations' do
@@ -69,9 +69,7 @@ We can re-write that line in the `Tweet` model like so:
   validates_with TweetValidator, unless: Proc.new { |tweet| tweet.tweet_id.presence }
 ```
 
-We want to skip the custom validator if tweet_id is present. A tweet object with tweet_id present is a retweet(and as we shall see later on a reply or a quote tweet). So this means our system will allow blank tweets to be created so long as the tweet is a retweet.
-
-
+We want to skip the custom validator if tweet_id is present. A tweet object with tweet_id present is a retweet(a reply or a quote tweet as we shall see later on). So this means our system will allow blank tweets to be created so long as the tweet is a retweet.
 
 Now that we can manually create retweets, let's create an endpoint to give users this capability.
 
@@ -111,7 +109,7 @@ First, add retweet in the before_action filter
   before_action :set_tweet, only: %i[show update destroy retweet]
 ```
 
-And create the retweet method with following code
+And create the retweet method with the following code
 
 ```ruby
   def retweet
@@ -123,8 +121,6 @@ And create the retweet method with following code
 ```
 
 When you run your tests they should all pass.
-
-Run your tests once again and they should all pass.
 
 ### Replies
 Let's now look at replies.
@@ -155,11 +151,11 @@ Now, let's test this association manually in the rails console.
 Oops! We have `tweet.replies` return retweets too. This obviously is not what we want. 
 Why is this happening though? Did we not define the associations properly? Not quite. Even though you declared a `has_many` relationship between `tweet` and `replies`, you still have the same foreign key reference in the `Tweet` model. `ActiveRecord` would give you the handy `.replies` method to easily query for replies but the actual sql query fired still uses the same foreign key column `tweet_id`. And so both `tweet.retweets` and `tweet.replies` will return the same result. Not really what we want.
 
-How do we resolve this. A not so elegant solution is to add boolean columns `is_retweet`, `is_quote_tweet`, and `is_reply` to the `Tweet` model with each defaulting to `false`. Anytime we create a retweet, a quote tweet or reply , we set the respective column to `true` and then use that in a `where` clause to scope the association so that when you call for replies like this
+How do we resolve this?. A not so elegant solution is to add boolean columns `is_retweet`, `is_quote_tweet`, and `is_reply` to the `Tweet` model with each defaulting to `false`. Anytime we create a retweet, a quote tweet or reply , we set the respective column to `true` and then use that in a `where` clause to scope the association so that when you call for replies like this
 ```
  tweet.replies
 ```
-you get replies.
+you get only replies.
 
 Another way would have been to rename the foreign key columns to match each association. Here is what I mean. In the `Tweet` model you will have this instead.
 
@@ -177,7 +173,7 @@ Another way would have been to rename the foreign key columns to match each asso
 and then you would proceed to create the `retweet_id` and `reply_id` columns for the `Tweet` model.
 
 Which option should we choose? :thinking: 
-I believe there is no "right" answer as both solutions will work. However I would prefer the later because of semantic reasons. That option still lets me keep the `tweet_id` column as my only foreign key link to the parent tweet and that reads better for than say `reply_id` or `quote_tweet_id`. Also, I am not in the mood to write migrations to alter the schema at this point which will involve renaming the `tweet_id` foreign key column to `retweet_id`(I know, lazy me :disappointed: ). I'll prefer to add the 3 extra boolean columns `is_retweet`, `is_quote_tweet` and `is_reply` and work with those to differentiate between the 3. So let's do that.
+I believe there is no "right" answer as both solutions will work. However I would prefer the former because of semantic reasons. That option still lets me keep the `tweet_id` column as my only foreign key link to the parent tweet and that reads better for than say `reply_id` or `quote_tweet_id`. Also, I am not in the mood to write migrations to alter the schema at this point which will involve renaming the `tweet_id` foreign key column to `retweet_id`(I know, lazy me :disappointed: ). I'll prefer to add the 3 extra boolean columns `is_retweet`, `is_quote_tweet` and `is_reply` and work with those to differentiate between the 3 types of tweets. So let's do that.
 
 First we write a migration to add the 3 boolean columns
 
