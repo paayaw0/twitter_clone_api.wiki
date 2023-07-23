@@ -439,18 +439,23 @@ end
 ```
 
 There are duplications in both tests and code. Let’s fix that.
+First in the code, this line of code is repeated many times:
+```ruby
+  render json: some_ruby_object, status: some_status_code
+```
+We can easily create a module under `controllers/concerns` directory and add the following code.
 
 First, create a file called `json_response.rb` inside `controllers/concern` directory and add the following code
 
 ```ruby
 module JsonResponse
   def json_response(object, status = :ok)
-    render json: object, status:
+    render json: object, status: status
   end
 end
 ```
 
-Include this module in the `ApplicationController`
+Now, include this module in the `ApplicationController`
 
 ```ruby
 class ApplicationController < ActionController::API
