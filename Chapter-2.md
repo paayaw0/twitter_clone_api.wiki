@@ -3,7 +3,7 @@
 Our Twitter clone has very basic functionalities. We are going to add more in the likeness of the actual Twitter app-after all it is a clone :man_shrugging: 
 
 ## Re-Tweets, Quote Tweets and Replies
-In [chapter 1](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-1#summary-of-data-modeling) we established the relationship a retweet has with a tweet and a user. A tweet can have many retweets but scoped one per user, and a retweet belongs to both a tweet and a user. We haven't built out the user model yet so we will just focus on tweets for now. This relationship is also similar with quote tweets. 
+In [chapter 0](https://github.com/paayaw0/twitter_clone_api/wiki/Chapter-0#summary-of-data-modeling) we established the relationship a retweet has with a tweet and a user. A tweet can have many retweets but scoped one per user, and a retweet belongs to both a tweet and a user. We haven't built out the user model yet so we will just focus on tweets for now. This relationship is also similar with quote tweets. 
 
 But taking a step back we would realize that a quote tweet is in fact a retweet with content and/or media present. A retweet therefore is a tweet that can have neither content or media set to anything. But hold on! Won't this break our earlier validation for tweet? We established earlier on that a valid tweet is a tweet with either attribute set to a value. How do we get around this? We will see in a bit.
 
