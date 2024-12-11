@@ -113,7 +113,7 @@ And create the retweet method with the following code
 
 ```ruby
   def retweet
-    @retweet = @tweet.retweets.create!(tweet_params)
+    @retweet = @tweet.retweets.create!
     json_response(@retweet, :created)
   rescue ActiveRecord::RecordInvalid => e
     json_response({ message: e.message }, :unprocessable_entity)
