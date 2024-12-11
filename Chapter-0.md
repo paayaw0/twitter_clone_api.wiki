@@ -535,7 +535,7 @@ and include the module we just created inside RSpec configure block in the `rail
 
 ```ruby
  # factory_bot configuration
-  config.include FactoryBot::Syntax::Methods
+  config.include RequestHelpers
 ```
 
 
