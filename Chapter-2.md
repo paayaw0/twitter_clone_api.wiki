@@ -59,7 +59,7 @@ Now, we can manually test this inside our rails console to verify if we can crea
 ![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/test_retweets.png)
 
 #### A small issue with retweets
-You will notice that when you try to manually retweet a tweet without content or media attributes present the custom validation against blank tweet kicks in.
+You will notice that when you try to manually retweet a tweet without content or media attributes present the custom validation against blank tweet is triggered.
 ![Alt text](https://github.com/paayaw0/twitter_clone_api/blob/main/slight_issue_with_retweets.png)
 
 We can get around this by adding an option to the `validates_with` to specify a proc that evaluates a condition to either `true` or `false`.
